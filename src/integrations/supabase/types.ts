@@ -59,6 +59,13 @@ export type Database = {
             foreignKeyName: "backpack_items_profile_id_fkey"
             columns: ["profile_id"]
             isOneToOne: false
+            referencedRelation: "player_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "backpack_items_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
@@ -118,7 +125,21 @@ export type Database = {
             foreignKeyName: "blocked_users_blocked_id_fkey"
             columns: ["blocked_id"]
             isOneToOne: false
+            referencedRelation: "player_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "blocked_users_blocked_id_fkey"
+            columns: ["blocked_id"]
+            isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "blocked_users_blocker_id_fkey"
+            columns: ["blocker_id"]
+            isOneToOne: false
+            referencedRelation: "player_profiles"
             referencedColumns: ["id"]
           },
           {
@@ -181,6 +202,13 @@ export type Database = {
             foreignKeyName: "bot_battle_sessions_profile_id_fkey"
             columns: ["profile_id"]
             isOneToOne: false
+            referencedRelation: "player_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bot_battle_sessions_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
@@ -221,6 +249,13 @@ export type Database = {
           season_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "challenge_rewards_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "player_profiles"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "challenge_rewards_profile_id_fkey"
             columns: ["profile_id"]
@@ -295,7 +330,21 @@ export type Database = {
             foreignKeyName: "class_assignments_profile_id_fkey"
             columns: ["profile_id"]
             isOneToOne: false
+            referencedRelation: "player_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "class_assignments_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "class_assignments_teacher_id_fkey"
+            columns: ["teacher_id"]
+            isOneToOne: false
+            referencedRelation: "player_profiles"
             referencedColumns: ["id"]
           },
           {
@@ -439,6 +488,13 @@ export type Database = {
             foreignKeyName: "class_competitions_teacher_id_fkey"
             columns: ["teacher_id"]
             isOneToOne: false
+            referencedRelation: "player_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "class_competitions_teacher_id_fkey"
+            columns: ["teacher_id"]
+            isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
@@ -469,6 +525,13 @@ export type Database = {
             columns: ["code_id"]
             isOneToOne: false
             referencedRelation: "redemption_codes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "code_redemptions_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "player_profiles"
             referencedColumns: ["id"]
           },
           {
@@ -510,6 +573,13 @@ export type Database = {
             foreignKeyName: "combo_records_profile_id_fkey"
             columns: ["profile_id"]
             isOneToOne: false
+            referencedRelation: "player_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "combo_records_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
@@ -544,6 +614,13 @@ export type Database = {
           source?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "dac_flags_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "player_profiles"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "dac_flags_profile_id_fkey"
             columns: ["profile_id"]
@@ -596,6 +673,13 @@ export type Database = {
             columns: ["match_id"]
             isOneToOne: false
             referencedRelation: "ranked_matches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "dac_review_cases_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "player_profiles"
             referencedColumns: ["id"]
           },
           {
@@ -702,6 +786,13 @@ export type Database = {
             foreignKeyName: "event_claims_profile_id_fkey"
             columns: ["profile_id"]
             isOneToOne: false
+            referencedRelation: "player_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_claims_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
@@ -740,7 +831,21 @@ export type Database = {
             foreignKeyName: "friend_battle_invites_receiver_id_fkey"
             columns: ["receiver_id"]
             isOneToOne: false
+            referencedRelation: "player_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "friend_battle_invites_receiver_id_fkey"
+            columns: ["receiver_id"]
+            isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "friend_battle_invites_sender_id_fkey"
+            columns: ["sender_id"]
+            isOneToOne: false
+            referencedRelation: "player_profiles"
             referencedColumns: ["id"]
           },
           {
@@ -779,7 +884,21 @@ export type Database = {
             foreignKeyName: "friend_requests_receiver_id_fkey"
             columns: ["receiver_id"]
             isOneToOne: false
+            referencedRelation: "player_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "friend_requests_receiver_id_fkey"
+            columns: ["receiver_id"]
+            isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "friend_requests_sender_id_fkey"
+            columns: ["sender_id"]
+            isOneToOne: false
+            referencedRelation: "player_profiles"
             referencedColumns: ["id"]
           },
           {
@@ -815,7 +934,21 @@ export type Database = {
             foreignKeyName: "friendships_user1_id_fkey"
             columns: ["user1_id"]
             isOneToOne: false
+            referencedRelation: "player_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "friendships_user1_id_fkey"
+            columns: ["user1_id"]
+            isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "friendships_user2_id_fkey"
+            columns: ["user2_id"]
+            isOneToOne: false
+            referencedRelation: "player_profiles"
             referencedColumns: ["id"]
           },
           {
@@ -995,6 +1128,13 @@ export type Database = {
             foreignKeyName: "halloween_players_profile_id_fkey"
             columns: ["profile_id"]
             isOneToOne: false
+            referencedRelation: "player_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "halloween_players_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
@@ -1065,6 +1205,13 @@ export type Database = {
             foreignKeyName: "halloween_queue_profile_id_fkey"
             columns: ["profile_id"]
             isOneToOne: true
+            referencedRelation: "player_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "halloween_queue_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: true
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
@@ -1098,6 +1245,13 @@ export type Database = {
             columns: ["match_id"]
             isOneToOne: false
             referencedRelation: "halloween_matches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "halloween_rewards_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "player_profiles"
             referencedColumns: ["id"]
           },
           {
@@ -1144,6 +1298,13 @@ export type Database = {
           word_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "hs_learning_progress_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "player_profiles"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "hs_learning_progress_profile_id_fkey"
             columns: ["profile_id"]
@@ -1319,6 +1480,13 @@ export type Database = {
             foreignKeyName: "learning_progress_profile_id_fkey"
             columns: ["profile_id"]
             isOneToOne: false
+            referencedRelation: "player_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "learning_progress_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
@@ -1377,6 +1545,13 @@ export type Database = {
             foreignKeyName: "level_progress_profile_id_fkey"
             columns: ["profile_id"]
             isOneToOne: false
+            referencedRelation: "player_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "level_progress_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
@@ -1408,6 +1583,13 @@ export type Database = {
           total_words?: number
         }
         Relationships: [
+          {
+            foreignKeyName: "level_sessions_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "player_profiles"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "level_sessions_profile_id_fkey"
             columns: ["profile_id"]
@@ -1482,6 +1664,13 @@ export type Database = {
           updated_at?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "lottery_progress_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "player_profiles"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "lottery_progress_profile_id_fkey"
             columns: ["profile_id"]
@@ -1604,7 +1793,21 @@ export type Database = {
             foreignKeyName: "match_parties_invited_id_fkey"
             columns: ["invited_id"]
             isOneToOne: false
+            referencedRelation: "player_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "match_parties_invited_id_fkey"
+            columns: ["invited_id"]
+            isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "match_parties_leader_id_fkey"
+            columns: ["leader_id"]
+            isOneToOne: false
+            referencedRelation: "player_profiles"
             referencedColumns: ["id"]
           },
           {
@@ -1619,6 +1822,13 @@ export type Database = {
             columns: ["match_id"]
             isOneToOne: false
             referencedRelation: "ranked_matches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "match_parties_member_id_fkey"
+            columns: ["member_id"]
+            isOneToOne: false
+            referencedRelation: "player_profiles"
             referencedColumns: ["id"]
           },
           {
@@ -1661,6 +1871,13 @@ export type Database = {
             columns: ["match_id"]
             isOneToOne: false
             referencedRelation: "ranked_matches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "match_question_issues_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "player_profiles"
             referencedColumns: ["id"]
           },
           {
@@ -1821,6 +2038,13 @@ export type Database = {
             foreignKeyName: "math_learning_progress_profile_id_fkey"
             columns: ["profile_id"]
             isOneToOne: false
+            referencedRelation: "player_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "math_learning_progress_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
@@ -1896,7 +2120,21 @@ export type Database = {
             foreignKeyName: "messages_receiver_id_fkey"
             columns: ["receiver_id"]
             isOneToOne: false
+            referencedRelation: "player_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "messages_receiver_id_fkey"
+            columns: ["receiver_id"]
+            isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "messages_sender_id_fkey"
+            columns: ["sender_id"]
+            isOneToOne: false
+            referencedRelation: "player_profiles"
             referencedColumns: ["id"]
           },
           {
@@ -1970,6 +2208,13 @@ export type Database = {
           uses_remaining?: number | null
         }
         Relationships: [
+          {
+            foreignKeyName: "profile_boosts_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "player_profiles"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "profile_boosts_profile_id_fkey"
             columns: ["profile_id"]
@@ -2209,7 +2454,21 @@ export type Database = {
             foreignKeyName: "ranked_matches_player1_id_fkey"
             columns: ["player1_id"]
             isOneToOne: false
+            referencedRelation: "player_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ranked_matches_player1_id_fkey"
+            columns: ["player1_id"]
+            isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ranked_matches_player2_id_fkey"
+            columns: ["player2_id"]
+            isOneToOne: false
+            referencedRelation: "player_profiles"
             referencedColumns: ["id"]
           },
           {
@@ -2223,6 +2482,13 @@ export type Database = {
             foreignKeyName: "ranked_matches_player3_id_fkey"
             columns: ["player3_id"]
             isOneToOne: false
+            referencedRelation: "player_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ranked_matches_player3_id_fkey"
+            columns: ["player3_id"]
+            isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
@@ -2230,7 +2496,21 @@ export type Database = {
             foreignKeyName: "ranked_matches_player4_id_fkey"
             columns: ["player4_id"]
             isOneToOne: false
+            referencedRelation: "player_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ranked_matches_player4_id_fkey"
+            columns: ["player4_id"]
+            isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ranked_matches_winner_id_fkey"
+            columns: ["winner_id"]
+            isOneToOne: false
+            referencedRelation: "player_profiles"
             referencedColumns: ["id"]
           },
           {
@@ -2314,7 +2594,21 @@ export type Database = {
             foreignKeyName: "reports_reported_user_id_fkey"
             columns: ["reported_user_id"]
             isOneToOne: false
+            referencedRelation: "player_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reports_reported_user_id_fkey"
+            columns: ["reported_user_id"]
+            isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reports_reporter_id_fkey"
+            columns: ["reporter_id"]
+            isOneToOne: false
+            referencedRelation: "player_profiles"
             referencedColumns: ["id"]
           },
           {
@@ -2352,6 +2646,13 @@ export type Database = {
           words_total?: number
         }
         Relationships: [
+          {
+            foreignKeyName: "review_reward_daily_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "player_profiles"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "review_reward_daily_profile_id_fkey"
             columns: ["profile_id"]
@@ -2574,6 +2875,13 @@ export type Database = {
           word_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "science_learning_progress_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "player_profiles"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "science_learning_progress_profile_id_fkey"
             columns: ["profile_id"]
@@ -2945,6 +3253,13 @@ export type Database = {
             foreignKeyName: "tb_players_profile_id_fkey"
             columns: ["profile_id"]
             isOneToOne: false
+            referencedRelation: "player_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tb_players_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
@@ -3103,6 +3418,13 @@ export type Database = {
             foreignKeyName: "teacher_classes_teacher_id_fkey"
             columns: ["teacher_id"]
             isOneToOne: false
+            referencedRelation: "player_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "teacher_classes_teacher_id_fkey"
+            columns: ["teacher_id"]
+            isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
@@ -3149,6 +3471,13 @@ export type Database = {
           updated_at?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "team_boss_players_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "player_profiles"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "team_boss_players_profile_id_fkey"
             columns: ["profile_id"]
@@ -3216,6 +3545,13 @@ export type Database = {
             foreignKeyName: "team_boss_questions_profile_id_fkey"
             columns: ["profile_id"]
             isOneToOne: false
+            referencedRelation: "player_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "team_boss_questions_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
@@ -3254,6 +3590,13 @@ export type Database = {
           updated_at?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "team_boss_rewards_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "player_profiles"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "team_boss_rewards_profile_id_fkey"
             columns: ["profile_id"]
@@ -3324,6 +3667,13 @@ export type Database = {
             foreignKeyName: "team_boss_runs_host_id_fkey"
             columns: ["host_id"]
             isOneToOne: false
+            referencedRelation: "player_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "team_boss_runs_host_id_fkey"
+            columns: ["host_id"]
+            isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
@@ -3365,6 +3715,13 @@ export type Database = {
           team_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "team_challenge_rewards_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "player_profiles"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "team_challenge_rewards_profile_id_fkey"
             columns: ["profile_id"]
@@ -3600,6 +3957,13 @@ export type Database = {
             foreignKeyName: "user_badges_profile_id_fkey"
             columns: ["profile_id"]
             isOneToOne: false
+            referencedRelation: "player_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "user_badges_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
@@ -3627,6 +3991,13 @@ export type Database = {
             columns: ["pack_id"]
             isOneToOne: false
             referencedRelation: "kill_sound_packs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "user_kill_sound_packs_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "player_profiles"
             referencedColumns: ["id"]
           },
           {
@@ -3675,6 +4046,13 @@ export type Database = {
             foreignKeyName: "user_name_cards_profile_id_fkey"
             columns: ["profile_id"]
             isOneToOne: false
+            referencedRelation: "player_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "user_name_cards_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
@@ -3700,6 +4078,13 @@ export type Database = {
           season_pass_item_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "user_pass_rewards_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "player_profiles"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "user_pass_rewards_profile_id_fkey"
             columns: ["profile_id"]
@@ -3748,6 +4133,13 @@ export type Database = {
           quest_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "user_quest_progress_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "player_profiles"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "user_quest_progress_profile_id_fkey"
             columns: ["profile_id"]
@@ -3828,6 +4220,13 @@ export type Database = {
             foreignKeyName: "user_season_milestones_profile_id_fkey"
             columns: ["profile_id"]
             isOneToOne: false
+            referencedRelation: "player_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "user_season_milestones_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
@@ -3868,6 +4267,13 @@ export type Database = {
           xp_to_next_level?: number
         }
         Relationships: [
+          {
+            foreignKeyName: "user_season_pass_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "player_profiles"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "user_season_pass_profile_id_fkey"
             columns: ["profile_id"]
@@ -3920,6 +4326,13 @@ export type Database = {
             foreignKeyName: "username_requests_profile_id_fkey"
             columns: ["profile_id"]
             isOneToOne: false
+            referencedRelation: "player_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "username_requests_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
@@ -3957,6 +4370,13 @@ export type Database = {
           xp?: number
         }
         Relationships: [
+          {
+            foreignKeyName: "weekly_leaderboard_rewards_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "player_profiles"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "weekly_leaderboard_rewards_profile_id_fkey"
             columns: ["profile_id"]
@@ -4019,7 +4439,95 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      player_profiles: {
+        Row: {
+          active_kill_sound_pack_id: string | null
+          avatar_url: string | null
+          background_type: string | null
+          background_value: string | null
+          bot_wins: number | null
+          elo_free: number | null
+          elo_rating: number | null
+          free_match_losses: number | null
+          free_match_wins: number | null
+          grade: number | null
+          id: string | null
+          level: number | null
+          lobby_card_image: string | null
+          losses: number | null
+          max_combo: number | null
+          perfect_clears: number | null
+          rank_points: number | null
+          rank_stars: number | null
+          rank_tier: string | null
+          ranked_wins: number | null
+          streak: number | null
+          total_xp: number | null
+          username: string | null
+          wins: number | null
+        }
+        Insert: {
+          active_kill_sound_pack_id?: string | null
+          avatar_url?: string | null
+          background_type?: string | null
+          background_value?: string | null
+          bot_wins?: number | null
+          elo_free?: number | null
+          elo_rating?: number | null
+          free_match_losses?: number | null
+          free_match_wins?: number | null
+          grade?: number | null
+          id?: string | null
+          level?: number | null
+          lobby_card_image?: string | null
+          losses?: number | null
+          max_combo?: number | null
+          perfect_clears?: number | null
+          rank_points?: number | null
+          rank_stars?: number | null
+          rank_tier?: string | null
+          ranked_wins?: number | null
+          streak?: number | null
+          total_xp?: number | null
+          username?: string | null
+          wins?: number | null
+        }
+        Update: {
+          active_kill_sound_pack_id?: string | null
+          avatar_url?: string | null
+          background_type?: string | null
+          background_value?: string | null
+          bot_wins?: number | null
+          elo_free?: number | null
+          elo_rating?: number | null
+          free_match_losses?: number | null
+          free_match_wins?: number | null
+          grade?: number | null
+          id?: string | null
+          level?: number | null
+          lobby_card_image?: string | null
+          losses?: number | null
+          max_combo?: number | null
+          perfect_clears?: number | null
+          rank_points?: number | null
+          rank_stars?: number | null
+          rank_tier?: string | null
+          ranked_wins?: number | null
+          streak?: number | null
+          total_xp?: number | null
+          username?: string | null
+          wins?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "profiles_active_kill_sound_pack_id_fkey"
+            columns: ["active_kill_sound_pack_id"]
+            isOneToOne: false
+            referencedRelation: "kill_sound_packs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Functions: {
       accept_battle_invite:
@@ -4155,6 +4663,26 @@ export type Database = {
         Args: { p_forfeiter_id?: string; p_match_id: string }
         Returns: Json
       }
+      create_team: {
+        Args: { p_description?: string; p_name: string }
+        Returns: {
+          avatar_url: string | null
+          captain_id: string
+          created_at: string
+          description: string | null
+          id: string
+          max_members: number
+          name: string
+          total_wins: number
+          total_xp: number
+        }
+        SetofOptions: {
+          from: "*"
+          to: "teams"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       dac_flag: {
         Args: {
           p_meta?: Json
@@ -4165,6 +4693,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      disband_team: { Args: { p_team_id: string }; Returns: Json }
       equip_sound_pack: { Args: { p_pack_id: string }; Returns: Json }
       find_match: {
         Args: {
@@ -4289,6 +4818,7 @@ export type Database = {
       leaderboard_admin_profile_ids: { Args: never; Returns: string[] }
       leaderboard_excluded_ids: { Args: never; Returns: string[] }
       leaderboard_xp_excluded_ids: { Args: never; Returns: string[] }
+      leave_team: { Args: { p_team_id: string }; Returns: Json }
       lottery_ticket_quote: {
         Args: { p_coins: number; p_discounted: boolean; p_used: number }
         Returns: Json
@@ -4364,6 +4894,7 @@ export type Database = {
         Args: { p_count: number; p_mode: string }
         Returns: undefined
       }
+      request_team_join: { Args: { p_team_id: string }; Returns: Json }
       request_username_change: { Args: { p_new: string }; Returns: Json }
       restore_daily_energy: {
         Args: never
@@ -4489,6 +5020,21 @@ export type Database = {
       tb_start_series: { Args: { p_series: string }; Returns: Json }
       tb_state: { Args: { p_series: string }; Returns: Json }
       tb_tick: { Args: { p_series: string }; Returns: undefined }
+      teacher_student_profiles: {
+        Args: { p_class: string; p_grade: number }
+        Returns: {
+          class: string
+          coins: number
+          grade: number
+          id: string
+          level: number
+          losses: number
+          streak: number
+          total_xp: number
+          username: string
+          wins: number
+        }[]
+      }
       team_boss_action: {
         Args: {
           p_action?: string

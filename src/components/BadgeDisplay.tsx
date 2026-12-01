@@ -50,7 +50,7 @@ const tierSeries: Record<
 > = {
   tier_rank: { title: "排位大师", metric: "ranked_wins", thresholds: [10, 50, 100, 500], unit: "场排位胜" },
   tier_words: { title: "词汇学者", metric: "__mastered_words", thresholds: [10, 100, 500, 1000], unit: "个已掌握单词" },
-  tier_coins: { title: "淘金客", metric: "lifetime_coins_earned", thresholds: [500, 1000, 5000, 10000], unit: "累计狄邦豆" },
+  tier_coins: { title: "淘金客", metric: "lifetime_coins_earned", thresholds: [500, 1000, 5000, 30000], unit: "累计狄邦豆" },
   tier_perfect: { title: "完美主义者", metric: "perfect_clears", thresholds: [1, 10, 50, 100], unit: "次完美通关" },
   tier_login_total: { title: "日积月累", metric: "total_login_days", thresholds: [10, 50, 100, 365], unit: "天累计登录" },
   tier_streak: { title: "坚持不懈", metric: "streak", thresholds: [3, 10, 50, 100], unit: "天连续登录" },
@@ -58,6 +58,21 @@ const tierSeries: Record<
   tier_leaderboard: { title: "声名远扬", metric: "leaderboard_appearances", thresholds: [1, 5, 10, 20], unit: "次登榜" },
   tier_peak: { title: "至高巅峰", metric: "ace_reach_count", thresholds: [1, 2, 5, 10], unit: "次登上王牌及以上" },
   tier_bot: { title: "机械终结者", metric: "bot_wins", thresholds: [10, 50, 100, 300], unit: "次战胜人机" },
+};
+
+// single-threshold achievements that track a profile counter
+const singleProgress: Record<string, { metric: string; target: number; unit: string }> = {
+  "经验之神": { metric: "total_xp", target: 20000, unit: "点累计经验" },
+  "富甲一方": { metric: "lifetime_coins_earned", target: 100000, unit: "累计狄邦豆" },
+  "登峰造极": { metric: "level", target: 50, unit: "级" },
+  "人机噩梦": { metric: "bot_wins", target: 1000, unit: "次战胜人机" },
+  "无懈可击": { metric: "perfect_clears", target: 500, unit: "次完美通关" },
+  "学贯中西": { metric: "__mastered_words", target: 2000, unit: "个已掌握单词" },
+  "千胜传说": { metric: "ranked_wins", target: 1000, unit: "场排位胜" },
+  "全勤传奇": { metric: "total_login_days", target: 730, unit: "天累计登录" },
+  "连击之神": { metric: "max_combo", target: 50, unit: "连击" },
+  "首战告捷": { metric: "ranked_wins", target: 1, unit: "场排位胜" },
+  "人机初胜": { metric: "bot_wins", target: 1, unit: "次战胜人机" },
 };
 
 const groupOrder = ["series", "rank", "special", "common"];
@@ -376,7 +391,7 @@ const BadgeDisplay = () => {
                     <div className="space-y-1">
                       <div className="flex items-center justify-between text-[11px] tabular-nums">
                         <span className="text-muted-foreground">
-                          {tierInfo.value} / {tierInfo.target} {tierInfo.series.unit}
+                          {Math.min(tierInfo.value, tierInfo.target)} / {tierInfo.target} {tierInfo.series.unit}
                         </span>
                         <span className="text-primary font-semibold">
                           {Math.round(tierInfo.pct)}%
@@ -395,13 +410,15 @@ const BadgeDisplay = () => {
                   ) : (
                     <div className="space-y-1">
                       <div className="flex items-center justify-between text-[11px] tabular-nums">
-                        <span className="text-muted-foreground">{selected.earned ? "已完成" : "未达成"}</span>
-                        <span className="text-primary font-semibold">{selected.earned ? "100%" : "0%"}</span>
+                        <span className="text-muted-foreground">{singleProgress[selected.name]
+                          ? `${Math.min(getMetricValue(singleProgress[selected.name].metric), singleProgress[selected.name].target)} / ${singleProgress[selected.name].target} ${singleProgress[selected.name].unit}${selected.earned ? " · 已完成" : ""}`
+                          : (selected.earned ? "已完成" : "未达成")}</span>
+                        <span className="text-primary font-semibold">{selected.earned ? "100%" : singleProgress[selected.name] ? `${Math.floor(Math.min(100, getMetricValue(singleProgress[selected.name].metric) / singleProgress[selected.name].target * 100))}%` : "0%"}</span>
                       </div>
                       <div className="h-1.5 bg-muted rounded-full overflow-hidden">
                         <div
                           className={cn("h-full bg-gradient-to-r", rarityColors[selected.rarity])}
-                          style={{ width: selected.earned ? "100%" : "0%" }}
+                          style={{ width: selected.earned ? "100%" : singleProgress[selected.name] ? `${Math.min(100, getMetricValue(singleProgress[selected.name].metric) / singleProgress[selected.name].target * 100)}%` : "0%" }}
                         />
                       </div>
                     </div>

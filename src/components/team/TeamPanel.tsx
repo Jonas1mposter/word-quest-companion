@@ -249,11 +249,8 @@ export const TeamPanel = ({ onBack }: { onBack: () => void }) => {
       return;
     }
 
-    await supabase
-      .from('team_members')
-      .delete()
-      .eq('team_id', myTeam.id)
-      .eq('profile_id', profile.id);
+    const { error: leaveErr } = await supabase.rpc('leave_team' as any, { p_team_id: myTeam.id } as any);
+    if (leaveErr) { toast.error('离开战队失败，请稍后重试'); return; }
 
     toast.success('已离开战队');
     setMyTeam(null);
@@ -264,9 +261,11 @@ export const TeamPanel = ({ onBack }: { onBack: () => void }) => {
   const disbandTeam = async () => {
     if (!profile || !myTeam || myTeam.captain_id !== profile.id) return;
 
-    await supabase.from('team_members').delete().eq('team_id', myTeam.id);
-    await supabase.from('team_join_requests').delete().eq('team_id', myTeam.id);
-    await supabase.from('teams').delete().eq('id', myTeam.id);
+    const { error: disbandErr } = await supabase.rpc('disband_team' as any, { p_team_id: myTeam.id } as any);
+    if (disbandErr) {
+      toast.error((disbandErr.message || '').includes('only captain') ? '只有队长可以解散战队' : '解散失败，请稍后重试');
+      return;
+    }
 
     toast.success('战队已解散');
     setMyTeam(null);

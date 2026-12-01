@@ -453,19 +453,19 @@ const SeasonPass = ({ grade, profileId }: SeasonPassProps) => {
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-green-500" />
-                  双倍狄邦豆奖励
+                  每级额外奖励轨道
                 </li>
                 <li className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-green-500" />
-                  专属头像框
+                  高级档额外狄邦豆
                 </li>
                 <li className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-green-500" />
-                  限定名片
+                  高级能量补给
                 </li>
                 <li className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-green-500" />
-                  赛季专属徽章
+                  满级神话连杀音效「起源」
                 </li>
                 <li className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-green-500" />

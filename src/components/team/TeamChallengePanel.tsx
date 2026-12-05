@@ -133,12 +133,9 @@ export const TeamChallengePanel = ({ onBack, embedded = false }: { onBack?: () =
       .from("teams")
       .select("id, name, avatar_url")
       .in("id", ids);
-    const { data: mc } = await supabase
-      .from("team_members")
-      .select("team_id")
-      .in("team_id", ids);
+    const { data: mc } = await (supabase as any).rpc("team_public_stats", { p_team_ids: ids });
     const countMap = new Map<string, number>();
-    for (const m of mc ?? []) countMap.set(m.team_id, (countMap.get(m.team_id) ?? 0) + 1);
+    for (const m of (mc ?? []) as any[]) countMap.set(m.team_id, Number(m.member_count ?? 0));
     const teamMap = new Map((teams ?? []).map((t) => [t.id, t]));
 
     setScores(

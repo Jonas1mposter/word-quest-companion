@@ -4957,6 +4957,7 @@ export type Database = {
         }
         Returns: Json
       }
+      my_team_ids: { Args: Record<PropertyKey, never>; Returns: string[] }
       orax_beats_draw: { Args: { p_item_id: string }; Returns: Json }
       orax_beats_policy: { Args: Record<PropertyKey, never>; Returns: Json }
       orax_beats_tier: {
@@ -5162,6 +5163,15 @@ export type Database = {
       team_boss_view: {
         Args: { p_profile: string; p_run: string }
         Returns: Json
+      }
+      team_public_stats: {
+        Args: { p_team_ids: string[] }
+        Returns: {
+          member_count: number
+          team_id: string
+          total_wins: number
+          total_xp: number
+        }[]
       }
       tick_match_bots: {
         Args: {

@@ -138,22 +138,13 @@ export const TeamPanel = ({ onBack }: { onBack: () => void }) => {
         .order('total_xp', { ascending: false });
 
       if (teams) {
-        // Count members for each team
+        // Aggregated stats only (rosters of other teams are private)
+        const { data: stats } = await (supabase as any).rpc('team_public_stats', { p_team_ids: teams.map(t => t.id) });
+        const statMap = new Map<string, any>(((stats ?? []) as any[]).map((x: any) => [x.team_id, x]));
         const enriched = await Promise.all(teams.map(async (t) => {
-          const { data: tm } = await supabase
-            .from('team_members')
-            .select('profile_id')
-            .eq('team_id', t.id);
-          const ids = (tm ?? []).map(x => x.profile_id);
-          let aggXp = 0, aggWins = 0;
-          if (ids.length) {
-            const { data: ps } = await supabase
-              .from('profiles')
-              .select('total_xp, wins')
-              .in('id', ids);
-            aggXp = (ps ?? []).reduce((s: number, p: any) => s + (p.total_xp || 0), 0);
-            aggWins = (ps ?? []).reduce((s: number, p: any) => s + (p.wins || 0), 0);
-          }
+          const st = statMap.get(t.id);
+          const aggXp = Number(st?.total_xp ?? 0), aggWins = Number(st?.total_wins ?? 0);
+          const ids = { length: Number(st?.member_count ?? 0) };
 
           const { data: captain } = await supabase
             .from('profiles')
